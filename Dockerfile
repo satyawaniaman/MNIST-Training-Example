@@ -31,4 +31,4 @@ WORKDIR /app
 RUN mkdir -p /app/output
 
 # Run the training script
-CMD ["python3", "mnist-learning/train.py"]
+CMD ["python3", "mnist-core/train.py"]

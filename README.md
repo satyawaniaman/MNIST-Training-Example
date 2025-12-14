@@ -24,11 +24,11 @@ For complete documentation on submitting jobs to Auralis Cloud, see:
 ## 📁 Project Structure
 
 ```
-mnist-docker-master/
+mnist-docker/
 ├── Dockerfile              # ← Required for Auralis Cloud
 ├── README.md
 ├── .gitignore
-└── mnist-learning/
+└── mnist-core/
     ├── model.py            # CNN model definition
     ├── train.py            # Training script (entry point)
     └── predict.py          # Prediction script
@@ -124,7 +124,7 @@ WORKDIR /app
 RUN mkdir -p /app/output
 
 # Run your training script
-CMD ["python3", "mnist-learning/train.py"]
+CMD ["python3", "mnist-core/train.py"]
 ```
 
 ### Best Practices
@@ -150,7 +150,7 @@ Flatten → Dense(32) → ReLU → Dropout(0.5) → Dense(10) → Softmax
 
 ## ⚙️ Configuration
 
-You can modify training parameters in `mnist-learning/train.py`:
+You can modify training parameters in `mnist-core/train.py`:
 
 ```python
 def main(epochs=1, batch_size=128):  # Adjust these values
